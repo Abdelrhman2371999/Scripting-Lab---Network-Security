@@ -6,12 +6,12 @@ void mult(int number);
 int main ()
 {
     int ch;
-     int lenght,width,f,score,grade,number;
+     int lenght,width,f,score,number;
    
-    while (ch=1)
+    while (1)
     {
     printf("enter '1' to area , '2' to temp , '3'to gread ,'4' to mult if went to exit print '5'\n");
-    scanf("%d",&ch);
+    if (scanf("%d",&ch)!=1) break;
     if (ch ==1)
     {
         printf("pls enter your lenght and width ");
@@ -23,7 +23,6 @@ int main ()
     {
         printf("pls enter yout temp in F :");
         scanf("%d",&f);
-        temp (f);
         printf ("the temp in C is :%d\n",temp(f));
     }
     else if (ch ==3)
@@ -65,7 +64,7 @@ int temp (int F)
 }
 void Scour (int grade)
 {
-    if ((grade<=101)&&(grade<=-1))
+    if ((grade>100)||(grade<0))
     {
         printf ("error\n");
     }

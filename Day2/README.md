@@ -1,30 +1,16 @@
-# Day 2: Employee Management System 💼
+# Day 2: structs and file handling in C
 
-This directory contains C programs demonstrating file handling, data structures, and employee management systems with salary calculations and tax computations.
+Employee payroll with tax brackets. The brackets are exercise values, not real tax rules.
 
-## 📁 Files
+| File | What it does |
+|---|---|
+| `employee_management.c` | One employee at a time, appended to `file3.txt` |
+| `employee_management_advanced.c` | Up to 100 employees, with a menu and save/load to `employees.txt` |
 
-### 1. `employee_management.c`
-**Basic Employee System**
-- Single employee processing
-- Tax calculation based on income brackets
-- Basic file output
-- Console-based interface
-
-### 2. `employee_management_advanced.c`
-**Advanced Employee System**
-- Multiple employee management
-- File persistence (load/save)
-- Menu-driven interface
-- Comprehensive reporting
-- Enhanced error handling
-
-## 🚀 Quick Start
-
-### Compilation:
 ```bash
-# Compile basic version
-gcc employee_management.c -o emp_basic -Wall -Wextra
+gcc -Wall -Wextra employee_management.c -o emp_basic
+gcc -Wall -Wextra employee_management_advanced.c -o emp_advanced
+./emp_advanced
+```
 
-# Compile advanced version
-gcc employee_management_advanced.c -o emp_advanced -Wall -Wextra
+Names are read as a single word, without spaces.

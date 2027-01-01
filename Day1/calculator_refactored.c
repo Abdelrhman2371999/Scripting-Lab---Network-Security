@@ -6,34 +6,46 @@ int convertFahrenheitToCelsius(int fahrenheit);
 void evaluateGrade(int score);
 void printMultiplicationTable(int number);
 
+// Read one integer. On bad input, discard the line and report it.
+static int readInt(int *value) {
+    int c;
+    if (scanf("%d", value) == 1) return 1;
+    while ((c = getchar()) != '\n' && c != EOF) { }
+    if (!feof(stdin)) printf("Please enter a whole number.\n");
+    return 0;
+}
+
 int main() {
     int choice;
     int length, width, fahrenheit, score, number;
 
     while (1) {
         printf("Enter '1' for area, '2' for temperature, '3' for grade, '4' for multiplication, or '5' to exit: ");
-        scanf("%d", &choice);
+        if (!readInt(&choice)) {
+            if (feof(stdin)) break;
+            continue;
+        }
 
         if (choice == 1) {
             printf("Please enter the length and width: ");
-            scanf("%d %d", &length, &width);
+            if (!readInt(&length) || !readInt(&width)) continue;
             int area = calculateArea(length, width);
             printf("The area is: %d\n", area);
         } 
         else if (choice == 2) {
             printf("Please enter the temperature in Fahrenheit: ");
-            scanf("%d", &fahrenheit);
+            if (!readInt(&fahrenheit)) continue;
             int celsius = convertFahrenheitToCelsius(fahrenheit);
             printf("The temperature in Celsius is: %d\n", celsius);
         } 
         else if (choice == 3) {
             printf("Please enter your score: ");
-            scanf("%d", &score);
+            if (!readInt(&score)) continue;
             evaluateGrade(score);
         } 
         else if (choice == 4) {
             printf("Please enter the number for multiplication table: ");
-            scanf("%d", &number);
+            if (!readInt(&number)) continue;
             printMultiplicationTable(number);
         } 
         else if (choice == 5) {

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile C programs
+        run: |
+          for file in Day1/*.c Day2/*.c; do
+            gcc -Wall -Wextra -Werror "$file" -o /tmp/program
+          done
+      - name: Check Python scripts
+        run: |
+          pip install -r requirements.txt
+          python -m compileall -q Day3 Day4
+      - name: Encrypt and decrypt a file
+        run: |
+          cd "$(mktemp -d)"
+          tool="$GITHUB_WORKSPACE/Day4/file_encryptor.py"
+          echo "hello" > note.txt
+          python "$tool" genkey
+          python "$tool" encrypt note.txt
+          python "$tool" decrypt note.txt.encrypted
+          cmp note.txt note.txt.decrypted

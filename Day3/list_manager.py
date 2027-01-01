@@ -11,7 +11,7 @@ while 1:
         else:
             print("erorr")
     elif check == 3 :
-        print(f"your items is {x}\n")
+        print("your items are:")
         print(My_list)
     elif check == 4 :
         My_list.clear()

@@ -15,23 +15,23 @@ typedef struct {
 Employee employees[MAX_EMPLOYEES]; // Array to store employee data
 int employeeCount = 0;              // Counter to keep track of the number of employees
 
+// Discard the rest of the input line after an invalid entry
+static void clearInput(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) { }
+}
+
 // Function to calculate tax based on salary ranges
 float calculateTax(float salary) {
-    float tax = 0.0;
-    if ((salary <= 14999) && (salary >= 0)) {
-        tax = 0 + ((salary - 0) * 0.15);
-    } else if ((salary <= 29999) && (salary >= 15000)) {
-        tax = 2250 + ((salary - 15000) * 0.16);
-    } else if ((salary <= 49999) && (salary >= 30000)) {
-        tax = 4650 + ((salary - 30000) * 0.18);
-    } else if ((salary <= 79999) && (salary >= 50000)) {
-        tax = 8250 + ((salary - 50000) * 0.20);
-    } else if ((salary <= 150000) && (salary >= 80000)) {
-        tax = 14250 + ((salary - 80000) * 0.25);
-    } else {
-        return -1; // Return -1 if salary is out of range
+    // Each bracket starts where the previous one ends, so no value falls in a gap
+    if (salary < 0 || salary > 150000) {
+        return -1; // Out of range
     }
-    return tax;
+    if (salary < 15000) return salary * 0.15f;
+    if (salary < 30000) return 2250 + (salary - 15000) * 0.16f;
+    if (salary < 50000) return 4650 + (salary - 30000) * 0.18f;
+    if (salary < 80000) return 8250 + (salary - 50000) * 0.20f;
+    return 14250 + (salary - 80000) * 0.25f;
 }
 
 // Function to add a new employee
@@ -43,11 +43,11 @@ void addEmployee() {
 
     Employee newEmployee;
     printf("Enter employee name: ");
-    scanf("%s", newEmployee.name);
+    if (scanf("%49s", newEmployee.name) != 1) return;
     printf("Enter hours worked: ");
-    scanf("%f", &newEmployee.hoursWorked);
+    if (scanf("%f", &newEmployee.hoursWorked) != 1) { clearInput(); printf("Invalid number.\n"); return; }
     printf("Enter hourly rate: ");
-    scanf("%f", &newEmployee.hourlyRate);
+    if (scanf("%f", &newEmployee.hourlyRate) != 1) { clearInput(); printf("Invalid number.\n"); return; }
 
     // Calculate basic salary, incentives, and gross salary
     newEmployee.basicSalary = newEmployee.hoursWorked * newEmployee.hourlyRate;
@@ -57,8 +57,9 @@ void addEmployee() {
     float tax = calculateTax(grossSalary);
 
     // Check if salary is out of range
-    if (tax == -1) {
-        goto label; // Jump to the label if salary is out of range
+    if (tax < 0) {
+        printf("Error: Salary is out of range.\n\n");
+        return;
     }
 
     newEmployee.netSalary = grossSalary - tax;
@@ -66,10 +67,6 @@ void addEmployee() {
     // Add the new employee to the array
     employees[employeeCount++] = newEmployee;
     printf("Employee added successfully.\n");
-    return;
-
-label:
-    printf("Error: Salary is out of range.\n\n");
 }
 
 // Function to display all employees
@@ -84,7 +81,7 @@ void displayEmployees() {
 
 // Function to save employee data to a file
 void saveToFile() {
-    FILE *file = fopen("employees.txt", "a"); // Open file in append mode
+    FILE *file = fopen("employees.txt", "w"); // Overwrite, so saving twice does not duplicate records
     if (file == NULL) {
         printf("Error opening file.\n");
         return;
@@ -109,7 +106,7 @@ void loadFromFile() {
 
     // Read employee data from the file
     employeeCount = 0;
-    while (fscanf(file, "%s %f %f %f %f %f", employees[employeeCount].name, &employees[employeeCount].hoursWorked, &employees[employeeCount].hourlyRate, &employees[employeeCount].basicSalary, &employees[employeeCount].incentives, &employees[employeeCount].netSalary) != EOF) {
+    while (employeeCount < MAX_EMPLOYEES && fscanf(file, "%49s %f %f %f %f %f", employees[employeeCount].name, &employees[employeeCount].hoursWorked, &employees[employeeCount].hourlyRate, &employees[employeeCount].basicSalary, &employees[employeeCount].incentives, &employees[employeeCount].netSalary) == 6) {
         employeeCount++;
     }
 
@@ -124,7 +121,11 @@ int main() {
         // Display menu options
         printf("\n1. Add Employee\n2. Display Employees\n3. Save to File\n4. Load from File\n5. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1) {
+            if (feof(stdin)) break;
+            clearInput();
+            choice = 0;
+        }
 
         // Perform actions based on user choice
         switch (choice) {

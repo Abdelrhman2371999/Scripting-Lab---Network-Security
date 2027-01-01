@@ -31,6 +31,7 @@ env/
 # =========================
 *.log
 *.txt
+!requirements.txt
 *.csv
 
 # (If you want to keep sample output files,

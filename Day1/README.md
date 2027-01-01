@@ -1,39 +1,16 @@
-# Day 1: C Programming Fundamentals
+# Day 1: C basics
 
-This directory contains basic C programming exercises focusing on clean code practices and modular design.
+A menu-driven calculator: rectangle area, Fahrenheit to Celsius, grade lookup and multiplication table.
 
-## 📁 Files
-
-### 1. `calculator.c` 
-A multi-functional calculator program that demonstrates:
-- Basic input/output operations
-- Function definitions and calls
-- Control structures (if-else, while loops)
-- Mathematical operations
-
-**Features:**
-- Calculate area of rectangle
-- Convert Fahrenheit to Celsius
-- Grade evaluation system
-- Multiplication table generator
-
-### 2. `calculator_refactored.c`
-An improved version of the calculator with:
-- Better function names and structure
-- Input validation
-- Error handling
-- Modular design
-- Comprehensive comments
-
-## 🚀 Compilation & Execution
+| File | What it shows |
+|---|---|
+| `calculator.c` | First version |
+| `calculator_refactored.c` | Clear names, input validation and early returns |
 
 ```bash
-# Compile the basic version
-gcc calculator.c -o calculator -Wall -Wextra
-
-# Compile the refactored version
-gcc calculator_refactored.c -o calculator_refactored -Wall -Wextra
-
-# Run the program
-./calculator
+gcc -Wall -Wextra calculator.c -o calculator
+gcc -Wall -Wextra calculator_refactored.c -o calculator_refactored
 ./calculator_refactored
+```
+
+See [summary.md](summary.md) for the comparison.
